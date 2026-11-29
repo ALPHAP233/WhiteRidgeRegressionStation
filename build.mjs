@@ -3,6 +3,12 @@ import { mkdir, writeFile } from 'node:fs/promises';
 const output = new URL('./dist/', import.meta.url);
 const stationName = '白岭回归站';
 const englishName = 'White Ridge Regression Station';
+const windowView = {
+  src: './assets/white-ridge.webp',
+  alt: '白岭的雪山、山谷薄雾和覆雪的针叶林。',
+  // Disable this crop when replacing the original image with a landscape photo.
+  fromOriginalCabin: true,
+};
 
 const groups = [
   {
@@ -36,7 +42,7 @@ function navigation(activeSlug, prefix, label) {
   </nav>`;
 }
 
-function layout({ title, description, prefix, activeSlug, content }) {
+function layout({ title, description, prefix, activeSlug, isHome = false, content }) {
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -50,7 +56,7 @@ function layout({ title, description, prefix, activeSlug, content }) {
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;650;700&display=swap">
   <link rel="stylesheet" href="${prefix}assets/site.css">
 </head>
-<body>
+<body${isHome ? ' class="cabin-wall"' : ''}>
   <a href="#main" class="skip-link">跳到正文</a>
   <aside class="sidebar">
     <a href="${prefix}index.html" class="station" ${activeSlug ? '' : 'aria-current="page"'}>
@@ -64,7 +70,7 @@ function layout({ title, description, prefix, activeSlug, content }) {
     <details class="mobile-navigation" ${activeSlug ? 'open' : ''}>
       <summary>栏目</summary>
       ${navigation(activeSlug, prefix, '站点导航')}
-    </details>
+    </details>${isHome ? '\n    <a href="#about" class="about-link wall-about-link">关于本站 <span aria-hidden="true">↘</span></a>' : ''}
   </aside>
   <main class="main" id="main" tabindex="-1">${content}</main>
 </body>
@@ -76,14 +82,19 @@ const home = layout({
   title: `${stationName} · ${englishName}`,
   description: '一座位于白岭的虚构通讯站，用来记录自己的创作与从外界收到的信号。',
   prefix: './',
+  isHome: true,
   content: `
-    <header class="cabin-header">
-      <h1>小屋 <span lang="en">The Cabin</span></h1>
-      <a href="#about" class="about-link">关于本站 <span aria-hidden="true">↘</span></a>
-    </header>
-    <figure class="cabin-image">
-      <img src="./assets/white-ridge.webp" alt="透过白岭小屋的窗望见雪山和针叶林，窗前的桌面放着一台平板和一杯咖啡。" fetchpriority="high">
-    </figure>
+    <h1 class="visually-hidden">白岭回归站 · 小屋</h1>
+    <div class="cabin-room">
+      <figure class="cabin-window">
+        <div class="window-opening">
+          <img class="window-view${windowView.fromOriginalCabin ? ' window-view--original' : ''}" src="${windowView.src}" alt="${windowView.alt}" fetchpriority="high">
+        </div>
+      </figure>
+      <figure class="cabin-desk">
+        <img src="./assets/oak-desk.webp" alt="浅色橡木桌上放着一台平板和一杯咖啡。">
+      </figure>
+    </div>
     <section class="about" id="about" aria-labelledby="about-title">
       <h2 id="about-title">关于白岭回归站</h2>
       <p>白岭回归站是一座虚构的山间通讯站，也是我的私人档案馆。这里收录我的绘画、设计与摄影，也记下读过的书、玩过的游戏和看过的电视作品。</p>
