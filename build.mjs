@@ -40,7 +40,7 @@ function navigation(activeSlug, prefix) {
 
 function frequencyDial(activeSlug) {
   const channel = channels.indexOf(activeSlug ?? 'home');
-  const intervalsPerChannel = 8;
+  const intervalsPerChannel = 16;
   const tickCount = (channels.length - 1) * intervalsPerChannel + 1;
   const ticks = Array.from({ length: tickCount }, (_, index) => {
     if (index % intervalsPerChannel === 0) return '<span class="tuner-tick major"></span>';
@@ -56,7 +56,7 @@ function frequencyDial(activeSlug) {
 
 function layout({ title, description, prefix, activeSlug, isHome = false, content }) {
   return `<!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN"${isHome ? ' class="home-page"' : ''}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -76,7 +76,7 @@ function layout({ title, description, prefix, activeSlug, isHome = false, conten
         <span class="station-mark" aria-hidden="true"></span>
         <span class="station-wordmark">
           <span class="station-name">${stationName}</span>
-          <span class="station-english" lang="en">White Ridge<br>Regression Station</span>
+          <span class="station-english" lang="en">White Ridge<br> Regression Station</span>
         </span>
       </a>
       <div class="desktop-navigation">${navigation(activeSlug, prefix)}</div>
@@ -100,14 +100,15 @@ const home = layout({
   prefix: './',
   isHome: true,
   content: `
-    <h1 class="visually-hidden">白岭回归站</h1>
     <figure class="ridge-panorama">
-      <img src="./assets/white-ridge-panorama.webp" alt="低云下，白岭雪峰环绕着雾气浮动的针叶林。" fetchpriority="high">
+      <img src="./assets/white-ridge-panorama.webp" width="1672" height="941" alt="低云下，白岭雪峰环绕着雾气浮动的针叶林。" fetchpriority="high">
     </figure>
-    <section class="about" id="about" aria-labelledby="about-title">
-      <h2 id="about-title">关于白岭回归站</h2>
-      <p>白岭回归站是一座虚构的山间通讯站，也是我的私人档案馆。这里收录我的绘画、设计与摄影，也记下读过的书、玩过的游戏和看过的电视作品。</p>
-    </section>
+    <div class="home-copy">
+      <h1 class="home-headline" lang="en">IT’S IN OUR NATURE TO EXPLORE</h1>
+      <section class="home-about" id="about" aria-label="关于白岭回归站">
+        <p>白岭回归站是一座虚构的山间通讯站，也是我的私人档案馆。这里收录我的绘画、设计与摄影，也记下读过的书、玩过的游戏和看过的电视作品。</p>
+      </section>
+    </div>
   `,
 });
 
