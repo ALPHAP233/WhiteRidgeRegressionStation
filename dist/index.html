@@ -11,17 +11,18 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;650;700&display=swap">
   <link rel="stylesheet" href="./assets/site.css">
 </head>
-<body class="cabin-wall">
+<body>
   <a href="#main" class="skip-link">跳到正文</a>
-  <aside class="sidebar">
-    <a href="./index.html" class="station" aria-current="page">
-      <span class="station-mark" aria-hidden="true"></span>
-      <span class="station-wordmark">
-        <span class="station-name">白岭回归站</span>
-        <span class="station-english" lang="en">White Ridge<br>Regression Station</span>
-      </span>
-    </a>
-    <div class="desktop-navigation"><nav class="navigation" aria-label="站点导航">
+  <header class="site-header">
+    <div class="station-bar">
+      <a href="./index.html" class="station" aria-current="page">
+        <span class="station-mark" aria-hidden="true"></span>
+        <span class="station-wordmark">
+          <span class="station-name">白岭回归站</span>
+          <span class="station-english" lang="en">White Ridge<br>Regression Station</span>
+        </span>
+      </a>
+      <div class="desktop-navigation"><nav class="navigation" aria-label="站点导航">
     <div class="navigation-group">
       <a href="./transmit/index.html"  lang="en">TRANSMIT</a>
       <ul><li><a href="./drawing/index.html"  lang="en">DRAWING</a></li><li><a href="./graphic-design/index.html"  lang="en">GRAPHIC DESIGN</a></li><li><a href="./photography/index.html"  lang="en">PHOTOGRAPHY WORKS</a></li></ul>
@@ -30,9 +31,9 @@
       <ul><li><a href="./books/index.html"  lang="en">BOOKS</a></li><li><a href="./games/index.html"  lang="en">GAMES</a></li><li><a href="./tv-works/index.html"  lang="en">TV WORKS</a></li></ul>
     </div>
   </nav></div>
-    <details class="mobile-navigation" >
-      <summary>栏目</summary>
-      <nav class="navigation" aria-label="站点导航">
+      <details class="mobile-navigation">
+        <summary>栏目</summary>
+        <nav class="navigation" aria-label="站点导航">
     <div class="navigation-group">
       <a href="./transmit/index.html"  lang="en">TRANSMIT</a>
       <ul><li><a href="./drawing/index.html"  lang="en">DRAWING</a></li><li><a href="./graphic-design/index.html"  lang="en">GRAPHIC DESIGN</a></li><li><a href="./photography/index.html"  lang="en">PHOTOGRAPHY WORKS</a></li></ul>
@@ -41,21 +42,18 @@
       <ul><li><a href="./books/index.html"  lang="en">BOOKS</a></li><li><a href="./games/index.html"  lang="en">GAMES</a></li><li><a href="./tv-works/index.html"  lang="en">TV WORKS</a></li></ul>
     </div>
   </nav>
-    </details>
-    <a href="#about" class="about-link wall-about-link">关于本站 <span aria-hidden="true">↘</span></a>
-  </aside>
-  <main class="main" id="main" tabindex="-1">
-    <h1 class="visually-hidden">白岭回归站 · 小屋</h1>
-    <div class="cabin-room">
-      <figure class="cabin-window">
-        <div class="window-opening">
-          <img class="window-view window-view--original" src="./assets/white-ridge.webp" alt="白岭的雪山、山谷薄雾和覆雪的针叶林。" fetchpriority="high">
-        </div>
-      </figure>
-      <figure class="cabin-desk">
-        <img src="./assets/oak-desk.webp" alt="浅色橡木桌上放着一台平板和一杯咖啡。">
-      </figure>
+      </details>
     </div>
+    <div class="frequency-dial" aria-hidden="true">
+    <div class="tuner-scale"><span class="tuner-tick major"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick middle"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick major"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick middle"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick major"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick middle"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick major"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick middle"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick major"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick middle"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick major"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick middle"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick major"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick middle"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick major"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick middle"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick"></span><span class="tuner-tick major"></span><span class="tuner-needle" style="left: 0%"></span></div>
+  </div>
+  </header>
+  <script src="./assets/tuner.js"></script>
+  <main class="home-main" id="main" tabindex="-1">
+    <h1 class="visually-hidden">白岭回归站</h1>
+    <figure class="ridge-panorama">
+      <img src="./assets/white-ridge-panorama.webp" alt="低云下，白岭雪峰环绕着雾气浮动的针叶林。" fetchpriority="high">
+    </figure>
     <section class="about" id="about" aria-labelledby="about-title">
       <h2 id="about-title">关于白岭回归站</h2>
       <p>白岭回归站是一座虚构的山间通讯站，也是我的私人档案馆。这里收录我的绘画、设计与摄影，也记下读过的书、玩过的游戏和看过的电视作品。</p>

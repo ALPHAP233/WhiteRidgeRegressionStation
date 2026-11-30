@@ -3,12 +3,6 @@ import { mkdir, writeFile } from 'node:fs/promises';
 const output = new URL('./dist/', import.meta.url);
 const stationName = '白岭回归站';
 const englishName = 'White Ridge Regression Station';
-const windowView = {
-  src: './assets/white-ridge.webp',
-  alt: '白岭的雪山、山谷薄雾和覆雪的针叶林。',
-  // Disable this crop when replacing the original image with a landscape photo.
-  fromOriginalCabin: true,
-};
 
 const groups = [
   {
@@ -31,15 +25,33 @@ const groups = [
   },
 ];
 
-function navigation(activeSlug, prefix, label) {
+const channels = ['home', ...groups.flatMap(group => [group.slug, ...group.entries.map(entry => entry.slug)])];
+
+function navigation(activeSlug, prefix) {
   const navLink = (entry) => `<a href="${prefix}${entry.slug}/index.html" ${entry.slug === activeSlug ? 'aria-current="page"' : ''} lang="en">${entry.label}</a>`;
 
-  return `<nav class="navigation" aria-label="${label}">
+  return `<nav class="navigation" aria-label="站点导航">
     ${groups.map(group => `<div class="navigation-group">
       ${navLink(group)}
       <ul>${group.entries.map(entry => `<li>${navLink(entry)}</li>`).join('')}</ul>
     </div>`).join('')}
   </nav>`;
+}
+
+function frequencyDial(activeSlug) {
+  const channel = channels.indexOf(activeSlug ?? 'home');
+  const intervalsPerChannel = 8;
+  const tickCount = (channels.length - 1) * intervalsPerChannel + 1;
+  const ticks = Array.from({ length: tickCount }, (_, index) => {
+    if (index % intervalsPerChannel === 0) return '<span class="tuner-tick major"></span>';
+    if (index % (intervalsPerChannel / 2) === 0) return '<span class="tuner-tick middle"></span>';
+    return '<span class="tuner-tick"></span>';
+  }).join('');
+  const position = 100 * channel / (channels.length - 1);
+
+  return `<div class="frequency-dial" aria-hidden="true">
+    <div class="tuner-scale">${ticks}<span class="tuner-needle" style="left: ${position}%"></span></div>
+  </div>`;
 }
 
 function layout({ title, description, prefix, activeSlug, isHome = false, content }) {
@@ -56,23 +68,27 @@ function layout({ title, description, prefix, activeSlug, isHome = false, conten
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;650;700&display=swap">
   <link rel="stylesheet" href="${prefix}assets/site.css">
 </head>
-<body${isHome ? ' class="cabin-wall"' : ''}>
+<body>
   <a href="#main" class="skip-link">跳到正文</a>
-  <aside class="sidebar">
-    <a href="${prefix}index.html" class="station" ${activeSlug ? '' : 'aria-current="page"'}>
-      <span class="station-mark" aria-hidden="true"></span>
-      <span class="station-wordmark">
-        <span class="station-name">${stationName}</span>
-        <span class="station-english" lang="en">White Ridge<br>Regression Station</span>
-      </span>
-    </a>
-    <div class="desktop-navigation">${navigation(activeSlug, prefix, '站点导航')}</div>
-    <details class="mobile-navigation" ${activeSlug ? 'open' : ''}>
-      <summary>栏目</summary>
-      ${navigation(activeSlug, prefix, '站点导航')}
-    </details>${isHome ? '\n    <a href="#about" class="about-link wall-about-link">关于本站 <span aria-hidden="true">↘</span></a>' : ''}
-  </aside>
-  <main class="main" id="main" tabindex="-1">${content}</main>
+  <header class="site-header">
+    <div class="station-bar">
+      <a href="${prefix}index.html" class="station" ${activeSlug ? '' : 'aria-current="page"'}>
+        <span class="station-mark" aria-hidden="true"></span>
+        <span class="station-wordmark">
+          <span class="station-name">${stationName}</span>
+          <span class="station-english" lang="en">White Ridge<br>Regression Station</span>
+        </span>
+      </a>
+      <div class="desktop-navigation">${navigation(activeSlug, prefix)}</div>
+      <details class="mobile-navigation">
+        <summary>栏目</summary>
+        ${navigation(activeSlug, prefix)}
+      </details>
+    </div>
+    ${frequencyDial(activeSlug)}
+  </header>
+  <script src="${prefix}assets/tuner.js"></script>
+  <main class="${isHome ? 'home-main' : 'main'}" id="main" tabindex="-1">${content}</main>
 </body>
 </html>
 `;
@@ -84,17 +100,10 @@ const home = layout({
   prefix: './',
   isHome: true,
   content: `
-    <h1 class="visually-hidden">白岭回归站 · 小屋</h1>
-    <div class="cabin-room">
-      <figure class="cabin-window">
-        <div class="window-opening">
-          <img class="window-view${windowView.fromOriginalCabin ? ' window-view--original' : ''}" src="${windowView.src}" alt="${windowView.alt}" fetchpriority="high">
-        </div>
-      </figure>
-      <figure class="cabin-desk">
-        <img src="./assets/oak-desk.webp" alt="浅色橡木桌上放着一台平板和一杯咖啡。">
-      </figure>
-    </div>
+    <h1 class="visually-hidden">白岭回归站</h1>
+    <figure class="ridge-panorama">
+      <img src="./assets/white-ridge-panorama.webp" alt="低云下，白岭雪峰环绕着雾气浮动的针叶林。" fetchpriority="high">
+    </figure>
     <section class="about" id="about" aria-labelledby="about-title">
       <h2 id="about-title">关于白岭回归站</h2>
       <p>白岭回归站是一座虚构的山间通讯站，也是我的私人档案馆。这里收录我的绘画、设计与摄影，也记下读过的书、玩过的游戏和看过的电视作品。</p>
@@ -119,8 +128,8 @@ for (const group of groups) {
       prefix,
       activeSlug: page.slug,
       content: `
-        <header class="cabin-header">
-          <a href="${prefix}index.html" class="about-link"><span aria-hidden="true">←</span> 返回小屋</a>
+        <header class="section-header">
+          <a href="${prefix}index.html" class="section-back"><span aria-hidden="true">←</span> 返回首页</a>
         </header>
         <article class="archive">
           <p class="archive-label" lang="en">${page.label}</p>
