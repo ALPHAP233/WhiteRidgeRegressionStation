@@ -32,9 +32,11 @@ const logbook = {
   slug: 'logbook', label: 'LOGBOOK', name: '值班日志',
   description: '这里记录我的随笔。',
   emptyMessage: '暂无随笔。',
+  tunerPosition: 42.8,
 };
-const pages = [...groups.flatMap(group => [group, ...group.entries]), logbook];
-const channels = ['home', ...pages.map(page => page.slug)];
+const sectionPages = groups.flatMap(group => [group, ...group.entries]);
+const pages = [...sectionPages, logbook];
+const channels = ['home', ...sectionPages.map(page => page.slug)];
 
 function navigation(activeSlug, prefix) {
   const navLink = (entry) => `<a href="${prefix}${entry.slug}/index.html" ${entry.slug === activeSlug ? 'aria-current="page"' : ''} lang="en">${entry.label}</a>`;
@@ -48,15 +50,18 @@ function navigation(activeSlug, prefix) {
 }
 
 function frequencyDial(activeSlug) {
-  const channel = channels.indexOf(activeSlug ?? 'home');
+  // Keep one division after LINKS so the visible stations retain their tuning positions.
+  const divisions = channels.length;
   const intervalsPerChannel = 12;
-  const tickCount = (channels.length - 1) * intervalsPerChannel + 1;
+  const tickCount = divisions * intervalsPerChannel + 1;
   const ticks = Array.from({ length: tickCount }, (_, index) => {
     if (index % intervalsPerChannel === 0) return '<span class="tuner-tick major"></span>';
     if (index % (intervalsPerChannel / 2) === 0) return '<span class="tuner-tick middle"></span>';
     return '<span class="tuner-tick"></span>';
   }).join('');
-  const position = 100 * channel / (channels.length - 1);
+  const position = activeSlug === logbook.slug
+    ? logbook.tunerPosition
+    : 100 * channels.indexOf(activeSlug ?? 'home') / divisions;
 
   return `<div class="frequency-dial" aria-hidden="true">
     <span class="tuner-band" lang="en">AM</span>
@@ -76,7 +81,7 @@ function layout({ title, description, prefix, activeSlug, isHome = false, conten
   <title>${title}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;650;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;650;700;800&display=swap">
   <link rel="stylesheet" href="${prefix}assets/site.css">
 </head>
 <body>
@@ -117,7 +122,7 @@ const home = layout({
     <div class="home-copy">
       <h1 class="home-headline" lang="en">IT IS IN OUR NATURE TO <a class="explore-link" href="./${logbook.slug}/index.html">EXPLORE</a></h1>
       <section class="home-about" id="about" aria-label="关于白岭回归站">
-        <p>欢迎访问白岭回归站，我在这里接收来自万千世界的讯息，也向远方发出一束属于自己的信号。</p>
+        <p>欢迎访问白岭回归站，这里接收来自万千世界的讯息，也向远方发出一束属于自己的信号。</p>
       </section>
     </div>
   `,
