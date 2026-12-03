@@ -71,10 +71,10 @@ function frequencyDial(activeSlug) {
   }).join('');
   const position = tuningPosition(activeSlug);
 
-  return `<div class="frequency-dial" aria-hidden="true">
-    <span class="tuner-band" lang="en">AM</span>
-    <div class="tuner-scale">${ticks}<span class="tuner-needle" style="left: ${position}%"></span></div>
-    <span class="tuner-band" lang="en">FM</span>
+  return `<div class="frequency-dial">
+    <span class="tuner-band" lang="en" aria-hidden="true">AM</span>
+    <div class="tuner-scale">${ticks}<span class="tuner-needle" style="left: ${position}%"></span><span class="tuner-readout" role="status" hidden></span></div>
+    <span class="tuner-band" lang="en" aria-hidden="true">FM</span>
   </div>`;
 }
 
@@ -100,7 +100,6 @@ function layout({ title, description, prefix, activeSlug, isHome = false, conten
           <img class="station-mark" src="${prefix}assets/station-logo.png" width="96" height="96" alt="" draggable="false">
         </button>
         <span id="tuning-help" class="visually-hidden">拖动旋转并松手换台，或用方向键选台后按回车进入。</span>
-        <span class="tuner-readout" role="status" hidden></span>
         <a href="${prefix}index.html" class="station-wordmark" data-tuning-position="0" ${activeSlug ? '' : 'aria-current="page"'}>
           <span class="station-name">${stationName}</span>
           <span class="station-english" lang="en">White Ridge<br> Regression Station</span>
@@ -132,10 +131,10 @@ const home = layout({
     </figure>
     <canvas class="ridge-fog" aria-hidden="true"></canvas>
     <div class="home-copy">
-      <h1 class="home-headline" lang="en">IT IS IN OUR NATURE TO <a class="explore-link" href="./${logbook.slug}/index.html">EXPLORE</a></h1>
       <section class="home-about" id="about" aria-label="关于白岭回归站">
-        <p>欢迎访问白岭回归站，这里接收来自万千世界的讯息，也向远方发出一束属于<a class="about-me-link" href="./${aboutMe.slug}/index.html" title="关于站长">自己</a>的信号。</p>
+        <p>欢迎访问白岭回归站，这里接收来自万千世界的讯息，也向远方发出一束属于<a class="about-me-link" href="./${aboutMe.slug}/index.html">自己</a>的信号。</p>
       </section>
+      <h1 class="home-headline" lang="en"><span>IT IS IN OUR NATURE</span> <span>TO <a class="explore-link" href="./${logbook.slug}/index.html">EXPLORE</a></span></h1>
     </div>
     <div class="signal-loader" role="status" hidden>
       <div class="signal-loader__display">

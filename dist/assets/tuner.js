@@ -52,7 +52,10 @@
 
   function preview(value, stop = nearestStop(value)) {
     draw(value);
-    if (candidate !== stop || readout.hidden) readout.textContent = stop.label;
+    if (candidate !== stop) {
+      readout.textContent = stop.label;
+      readout.style.left = `${stop.position}%`;
+    }
     candidate = stop;
     readout.hidden = false;
   }

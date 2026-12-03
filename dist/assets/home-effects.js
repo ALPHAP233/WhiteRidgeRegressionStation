@@ -54,15 +54,15 @@
     context.setTransform(scale, 0, 0, scale, 0, 0);
 
     const veil = context.createLinearGradient(0, 0, 0, height);
-    veil.addColorStop(0, 'rgba(210, 228, 236, .29)');
-    veil.addColorStop(.54, 'rgba(213, 229, 235, .52)');
-    veil.addColorStop(1, 'rgba(199, 218, 225, .30)');
+    veil.addColorStop(0, 'rgba(210, 228, 236, .39)');
+    veil.addColorStop(.54, 'rgba(213, 229, 235, .66)');
+    veil.addColorStop(1, 'rgba(199, 218, 225, .43)');
     context.fillStyle = veil;
     context.fillRect(0, 0, width, height);
     const span = Math.max(width, height);
-    cloud(width * .17, height * .45, span * .39, .34);
-    cloud(width * .76, height * .39, span * .35, .29);
-    cloud(width * .57, height * .75, span * .31, .24);
+    cloud(width * .17, height * .45, span * .39, .39);
+    cloud(width * .76, height * .39, span * .35, .33);
+    cloud(width * .57, height * .75, span * .31, .29);
     canvas.classList.add('is-fogged');
   }
 

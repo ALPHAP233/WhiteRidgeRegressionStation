@@ -7,6 +7,7 @@
   --page-gutter: clamp(22px, 3.6vw, 68px);
   --header-height: clamp(96px, 12.5dvh, 124px);
   --tuner-height: 42px;
+  --needle-height: 51px;
   --sans: "WRRS Latin", Montserrat, "WRRS Han", "Source Han Sans SC", "Source Han Sans CN", "思源黑体", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
   --serif: "Times New Roman", "STZhongsong", "华文中宋", "Songti SC", SimSun, serif;
   color: var(--ink);
@@ -87,21 +88,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .station-knob:disabled { cursor: default; }
 .station-knob.is-turning { cursor: grabbing; }
 .station-mark { display: block; width: 100%; height: 100%; transform: rotate(var(--turn, 0deg)); }
-
-.tuner-readout {
-  position: absolute;
-  z-index: 3;
-  top: calc(100% + var(--tuner-height) / 2 + 16px);
-  left: 0;
-  max-width: min(18rem, 80vw);
-  padding: .28rem .65rem;
-  white-space: nowrap;
-  background: #1d302d;
-  color: #fff;
-  font-size: .8125rem;
-  font-weight: 650;
-  letter-spacing: .045em;
-}
 
 .station-wordmark { display: grid; gap: 7px; }
 
@@ -216,9 +202,24 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   position: absolute;
   top: 50%;
   width: 3px;
-  height: 51px;
+  height: var(--needle-height);
   background: var(--needle);
   transform: translate(-50%, -50%);
+}
+
+.tuner-readout {
+  position: absolute;
+  z-index: 3;
+  top: calc(50% + var(--needle-height) / 2 + 7px);
+  transform: translateX(-50%);
+  padding: .28rem .65rem;
+  white-space: nowrap;
+  background: rgb(12 14 14 / .76);
+  color: #fff;
+  font-size: .8125rem;
+  font-weight: 650;
+  letter-spacing: .045em;
+  pointer-events: none;
 }
 
 .home-page { height: 100%; overflow: hidden; }
@@ -272,6 +273,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .home-copy {
   --copy-marker: rgb(244 249 247 / .86);
+  --copy-top: clamp(15px, 2.9dvh, 36px);
   position: relative;
   z-index: 1;
   display: grid;
@@ -279,7 +281,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   color: #f8fbfa;
 }
 
-.home-copy::before, .home-copy::after, .home-about::before {
+.home-copy::before, .home-copy::after, .home-headline::before {
   content: "";
   position: absolute;
   top: 0;
@@ -295,14 +297,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .home-copy::after { right: 0; transform: translateX(50%) rotate(90deg); }
 
 .home-headline {
+  position: relative;
   margin: 0;
-  padding: clamp(15px, 2.9dvh, 36px) clamp(16px, 2vw, 40px) 0 0;
+  padding: var(--copy-top) 0 0 clamp(16px, 2.1vw, 33px);
   font-size: clamp(27px, 3.6vw, 64px);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: .012em;
-  text-wrap: balance;
+  text-align: right;
 }
+
+.home-headline::before { left: 0; transform: translateX(-50%); }
+.home-headline > span { display: block; white-space: nowrap; }
 
 .explore-link {
   color: var(--needle);
@@ -312,32 +318,22 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .explore-link:focus-visible { outline-color: #f8fbfa; }
 
 .home-about {
-  position: relative;
-  display: grid;
-  align-items: center;
-  padding: clamp(15px, 2.9dvh, 36px) 0 0 clamp(16px, 2.1vw, 33px);
+  padding: var(--copy-top) clamp(16px, 2.1vw, 33px) 0 0;
+  text-align: left;
 }
-
-.home-about::before { left: 0; transform: translateX(-50%); }
 
 .home-about p {
   margin: 0;
   font-family: "WRRS Han", "Source Han Sans SC", "Source Han Sans CN", "思源黑体", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
-  font-size: clamp(1rem, 1.3vw, 1.1875rem);
+  font-size: clamp(1.125rem, 1.65vw, 1.625rem);
   font-weight: 900;
-  line-height: 1.8;
+  line-height: 1.6;
   color: #edf3f1;
   text-wrap: pretty;
 }
 
-.about-me-link {
-  color: #ffd1d1;
-  white-space: nowrap;
-  text-decoration: underline dotted rgb(255 209 209 / .55);
-  text-underline-offset: .22em;
-}
-
-.about-me-link:focus-visible { outline-color: #ffd1d1; }
+.about-me-link { white-space: nowrap; }
+.about-me-link:focus-visible { outline-color: currentColor; }
 
 .ridge-fog {
   position: absolute;
@@ -445,7 +441,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 @media (max-width: 760px) {
-  :root { --tuner-height: 37px; }
+  :root { --tuner-height: 37px; --needle-height: 46px; }
   .station-bar { grid-template-columns: 1fr auto; gap: 0 12px; }
   .desktop-navigation { display: none; }
   .mobile-navigation { display: contents; }
@@ -472,8 +468,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   }
   .navigation-group ul { display: block; }
   .navigation-group li a { line-height: 1.5; white-space: normal; }
-  .tuner-needle { height: 46px; }
-
   .home-page .mobile-navigation .navigation {
     position: absolute;
     z-index: 2;
@@ -488,16 +482,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     box-shadow: 0 10px 30px rgb(12 18 18 / .24);
   }
 
-  .home-copy { grid-template-columns: 1fr; }
-  .home-headline { padding: 14px 8px 13px 0; font-size: clamp(24px, 7.4vw, 44px); }
-  .home-about { padding: 16px 0 0; }
-  .home-about::before { left: 50%; width: 20px; height: 10px; }
-  .home-about p { line-height: 1.65; }
+  .home-copy { --copy-top: 16px; grid-template-columns: 1fr; }
+  .home-about { padding: var(--copy-top) 0 12px; }
+  .home-headline { padding: var(--copy-top) 0 0; font-size: clamp(18px, 6.65vw, 44px); }
+  .home-headline::before { left: 50%; width: 20px; height: 10px; }
 }
 
 @media (max-height: 530px) {
   .home-main { padding-bottom: 12px; }
-  .home-headline { font-size: clamp(24px, 7dvh, 34px); }
+  .home-headline { font-size: clamp(18px, min(6.65vw, 7dvh), 34px); }
   .ridge-panorama::after {
     background: linear-gradient(to bottom, transparent 27%, rgb(9 15 16 / .65) 68%, rgb(9 15 16 / .91));
   }
