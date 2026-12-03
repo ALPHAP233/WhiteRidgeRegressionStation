@@ -66,16 +66,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 .station {
-  position: relative;
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: calc(100% * 180 / 1055) minmax(0, 1fr);
   align-items: center;
-  gap: 13px;
+  width: 258px;
+  max-width: 100%;
 }
 
 .station-knob {
-  flex: 0 0 44px;
-  width: 44px;
-  height: 44px;
+  width: 100%;
+  aspect-ratio: 1;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -89,22 +89,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .station-knob.is-turning { cursor: grabbing; }
 .station-mark { display: block; width: 100%; height: 100%; transform: rotate(var(--turn, 0deg)); }
 
-.station-wordmark { display: grid; gap: 7px; }
+.station-wordmark { display: block; }
 
-.station-name {
-  font-size: clamp(17px, 1.45vw, 24px);
-  font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.station-english {
-  font-size: 10px;
-  line-height: 1.45;
-  font-weight: 650;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-  color: var(--muted);
+.station-wordmark img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .mobile-navigation { display: none; }
@@ -432,17 +422,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .archive-list [lang="en"] { font-size: clamp(11px, 2vw, 14px); font-weight: 650; letter-spacing: .05em; }
 .empty-state { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--rule); }
 
-@media (min-width: 761px) {
-  .station-english br { display: none; }
-}
-
 @media (min-width: 761px) and (max-aspect-ratio: 2/1) {
   .ridge-panorama img { transform: scale(1.14); transform-origin: 60% top; }
 }
 
 @media (max-width: 760px) {
   :root { --tuner-height: 37px; --needle-height: 46px; }
-  .station-bar { grid-template-columns: 1fr auto; gap: 0 12px; }
+  .station-bar { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; }
   .desktop-navigation { display: none; }
   .mobile-navigation { display: contents; }
   .mobile-navigation summary {

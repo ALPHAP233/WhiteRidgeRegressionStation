@@ -3,6 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 const output = new URL('./dist/', import.meta.url);
 const stationName = '白岭回归站';
 const englishName = 'White Ridge Regression Station';
+const favicon = 'white-ridge-icon-32.png';
 
 const groups = [
   {
@@ -87,7 +88,7 @@ function layout({ title, description, prefix, activeSlug, isHome = false, conten
   <meta name="description" content="${description}">
   <meta name="theme-color" content="#ffffff">
   <title>${title}</title>
-  <link rel="icon" href="${prefix}assets/station-logo.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="${prefix}assets/${favicon}" type="image/png" sizes="32x32">
   <link rel="stylesheet" href="${prefix}assets/fonts.css">
   <link rel="stylesheet" href="${prefix}assets/site.css">
 </head>
@@ -97,12 +98,11 @@ function layout({ title, description, prefix, activeSlug, isHome = false, conten
     <div class="station-bar">
       <div class="station">
         <button type="button" class="station-knob" aria-label="调频旋钮" aria-describedby="tuning-help" title="拖动旋钮调频" disabled>
-          <img class="station-mark" src="${prefix}assets/station-logo.png" width="96" height="96" alt="" draggable="false">
+          <img class="station-mark" src="${prefix}assets/station-logo.png" width="192" height="192" alt="" draggable="false">
         </button>
         <span id="tuning-help" class="visually-hidden">拖动旋转并松手换台，或用方向键选台后按回车进入。</span>
         <a href="${prefix}index.html" class="station-wordmark" data-tuning-position="0" ${activeSlug ? '' : 'aria-current="page"'}>
-          <span class="station-name">${stationName}</span>
-          <span class="station-english" lang="en">White Ridge<br> Regression Station</span>
+          <img src="${prefix}assets/page-logo-with-words.png" width="875" height="180" alt="${stationName} · ${englishName}" draggable="false">
         </a>
       </div>
       <div class="desktop-navigation">${navigation(activeSlug, prefix)}</div>
@@ -188,7 +188,7 @@ await writeFile(new URL('index.html', formerTvDirectory), `<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="refresh" content="0; url=${filmTvPath}">
-  <link rel="icon" href="../assets/station-logo.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="../assets/${favicon}" type="image/png" sizes="32x32">
   <title>影视 · ${stationName}</title>
 </head>
 <body><a href="${filmTvPath}">前往影视栏目</a></body>

@@ -10,7 +10,7 @@
   const storageKey = 'wrrs:tuner-position';
   const current = Number.parseFloat(needle.style.left);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const rotationRange = 270;
+  const rotationRange = 4 * 360;
   let position = current;
   let candidate = null;
   let gesture = null;
