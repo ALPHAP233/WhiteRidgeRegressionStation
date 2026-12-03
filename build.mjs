@@ -32,14 +32,26 @@ const logbook = {
   slug: 'logbook', label: 'LOGBOOK', name: '值班日志',
   description: '这里记录我的随笔。',
   emptyMessage: '暂无随笔。',
+  tunerPosition: 100,
+};
+const aboutMe = {
+  slug: 'about-me', label: 'ABOUT ME', name: '关于站长',
+  description: '关于白岭回归站的站长。',
+  emptyMessage: '介绍准备中。',
   tunerPosition: 42.8,
 };
 const sectionPages = groups.flatMap(group => [group, ...group.entries]);
-const pages = [...sectionPages, logbook];
+const pages = [...sectionPages, logbook, aboutMe];
 const channels = ['home', ...sectionPages.map(page => page.slug)];
 
+function tuningPosition(slug = 'home') {
+  if (slug === logbook.slug) return logbook.tunerPosition;
+  if (slug === aboutMe.slug) return aboutMe.tunerPosition;
+  return 100 * channels.indexOf(slug) / channels.length;
+}
+
 function navigation(activeSlug, prefix) {
-  const navLink = (entry) => `<a href="${prefix}${entry.slug}/index.html" ${entry.slug === activeSlug ? 'aria-current="page"' : ''} lang="en">${entry.label}</a>`;
+  const navLink = (entry) => `<a href="${prefix}${entry.slug}/index.html" data-tuning-position="${tuningPosition(entry.slug)}" ${entry.slug === activeSlug ? 'aria-current="page"' : ''} lang="en">${entry.label}</a>`;
 
   return `<nav class="navigation" aria-label="站点导航">
     ${groups.map(group => `<div class="navigation-group">
@@ -50,18 +62,14 @@ function navigation(activeSlug, prefix) {
 }
 
 function frequencyDial(activeSlug) {
-  // Keep one division after LINKS so the visible stations retain their tuning positions.
-  const divisions = channels.length;
   const intervalsPerChannel = 12;
-  const tickCount = divisions * intervalsPerChannel + 1;
+  const tickCount = channels.length * intervalsPerChannel + 1;
   const ticks = Array.from({ length: tickCount }, (_, index) => {
     if (index % intervalsPerChannel === 0) return '<span class="tuner-tick major"></span>';
     if (index % (intervalsPerChannel / 2) === 0) return '<span class="tuner-tick middle"></span>';
     return '<span class="tuner-tick"></span>';
   }).join('');
-  const position = activeSlug === logbook.slug
-    ? logbook.tunerPosition
-    : 100 * channels.indexOf(activeSlug ?? 'home') / divisions;
+  const position = tuningPosition(activeSlug);
 
   return `<div class="frequency-dial" aria-hidden="true">
     <span class="tuner-band" lang="en">AM</span>
@@ -79,22 +87,25 @@ function layout({ title, description, prefix, activeSlug, isHome = false, conten
   <meta name="description" content="${description}">
   <meta name="theme-color" content="#ffffff">
   <title>${title}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;650;700;800&display=swap">
+  <link rel="icon" href="${prefix}assets/station-logo.png" type="image/png" sizes="96x96">
+  <link rel="stylesheet" href="${prefix}assets/fonts.css">
   <link rel="stylesheet" href="${prefix}assets/site.css">
 </head>
 <body>
   <a href="#main" class="skip-link">跳到正文</a>
   <header class="site-header">
     <div class="station-bar">
-      <a href="${prefix}index.html" class="station" ${activeSlug ? '' : 'aria-current="page"'}>
-        <span class="station-mark" aria-hidden="true"></span>
-        <span class="station-wordmark">
+      <div class="station">
+        <button type="button" class="station-knob" aria-label="调频旋钮" aria-describedby="tuning-help" title="拖动旋钮调频" disabled>
+          <img class="station-mark" src="${prefix}assets/station-logo.png" width="96" height="96" alt="" draggable="false">
+        </button>
+        <span id="tuning-help" class="visually-hidden">拖动旋转并松手换台，或用方向键选台后按回车进入。</span>
+        <span class="tuner-readout" role="status" hidden></span>
+        <a href="${prefix}index.html" class="station-wordmark" data-tuning-position="0" ${activeSlug ? '' : 'aria-current="page"'}>
           <span class="station-name">${stationName}</span>
           <span class="station-english" lang="en">White Ridge<br> Regression Station</span>
-        </span>
-      </a>
+        </a>
+      </div>
       <div class="desktop-navigation">${navigation(activeSlug, prefix)}</div>
       <details class="mobile-navigation">
         <summary>栏目</summary>
@@ -103,8 +114,8 @@ function layout({ title, description, prefix, activeSlug, isHome = false, conten
     </div>
     ${frequencyDial(activeSlug)}
   </header>
-  <script src="${prefix}assets/tuner.js"></script>
   <main class="${isHome ? 'home-main' : 'main'}" id="main" tabindex="-1">${content}</main>
+  <script src="${prefix}assets/tuner.js" defer></script>${isHome ? `\n  <script src="${prefix}assets/home-effects.js" defer></script>` : ''}
 </body>
 </html>
 `;
@@ -119,11 +130,20 @@ const home = layout({
     <figure class="ridge-panorama">
       <img src="./assets/white-ridge-panorama.webp" width="1672" height="941" alt="低云下，白岭雪峰环绕着雾气浮动的针叶林。" fetchpriority="high">
     </figure>
+    <canvas class="ridge-fog" aria-hidden="true"></canvas>
     <div class="home-copy">
       <h1 class="home-headline" lang="en">IT IS IN OUR NATURE TO <a class="explore-link" href="./${logbook.slug}/index.html">EXPLORE</a></h1>
       <section class="home-about" id="about" aria-label="关于白岭回归站">
-        <p>欢迎访问白岭回归站，这里接收来自万千世界的讯息，也向远方发出一束属于自己的信号。</p>
+        <p>欢迎访问白岭回归站，这里接收来自万千世界的讯息，也向远方发出一束属于<a class="about-me-link" href="./${aboutMe.slug}/index.html" title="关于站长">自己</a>的信号。</p>
       </section>
+    </div>
+    <div class="signal-loader" role="status" hidden>
+      <div class="signal-loader__display">
+        <p class="signal-loader__message">正在接收白岭信号</p>
+        <div class="signal-loader__dial" aria-hidden="true">
+          <span>AM</span><div class="signal-loader__track"></div><span>FM</span>
+        </div>
+      </div>
     </div>
   `,
 });
@@ -169,6 +189,7 @@ await writeFile(new URL('index.html', formerTvDirectory), `<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="refresh" content="0; url=${filmTvPath}">
+  <link rel="icon" href="../assets/station-logo.png" type="image/png" sizes="96x96">
   <title>影视 · ${stationName}</title>
 </head>
 <body><a href="${filmTvPath}">前往影视栏目</a></body>

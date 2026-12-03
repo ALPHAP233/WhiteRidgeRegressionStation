@@ -6,40 +6,43 @@
   <meta name="description" content="一座位于白岭的虚构通讯站，用来记录自己的创作与从外界收到的信号。">
   <meta name="theme-color" content="#ffffff">
   <title>白岭回归站 · White Ridge Regression Station</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;650;700;800&display=swap">
+  <link rel="icon" href="./assets/station-logo.png" type="image/png" sizes="96x96">
+  <link rel="stylesheet" href="./assets/fonts.css">
   <link rel="stylesheet" href="./assets/site.css">
 </head>
 <body>
   <a href="#main" class="skip-link">跳到正文</a>
   <header class="site-header">
     <div class="station-bar">
-      <a href="./index.html" class="station" aria-current="page">
-        <span class="station-mark" aria-hidden="true"></span>
-        <span class="station-wordmark">
+      <div class="station">
+        <button type="button" class="station-knob" aria-label="调频旋钮" aria-describedby="tuning-help" title="拖动旋钮调频" disabled>
+          <img class="station-mark" src="./assets/station-logo.png" width="96" height="96" alt="" draggable="false">
+        </button>
+        <span id="tuning-help" class="visually-hidden">拖动旋转并松手换台，或用方向键选台后按回车进入。</span>
+        <span class="tuner-readout" role="status" hidden></span>
+        <a href="./index.html" class="station-wordmark" data-tuning-position="0" aria-current="page">
           <span class="station-name">白岭回归站</span>
           <span class="station-english" lang="en">White Ridge<br> Regression Station</span>
-        </span>
-      </a>
+        </a>
+      </div>
       <div class="desktop-navigation"><nav class="navigation" aria-label="站点导航">
     <div class="navigation-group">
-      <a href="./transmit/index.html"  lang="en">TRANSMIT</a>
-      <ul><li><a href="./drawing/index.html"  lang="en">DRAWING</a></li><li><a href="./graphic-design/index.html"  lang="en">GRAPHIC DESIGN</a></li><li><a href="./photography/index.html"  lang="en">PHOTOGRAPHY</a></li><li><a href="./video/index.html"  lang="en">VIDEO</a></li></ul>
+      <a href="./transmit/index.html" data-tuning-position="8.333333333333334"  lang="en">TRANSMIT</a>
+      <ul><li><a href="./drawing/index.html" data-tuning-position="16.666666666666668"  lang="en">DRAWING</a></li><li><a href="./graphic-design/index.html" data-tuning-position="25"  lang="en">GRAPHIC DESIGN</a></li><li><a href="./photography/index.html" data-tuning-position="33.333333333333336"  lang="en">PHOTOGRAPHY</a></li><li><a href="./video/index.html" data-tuning-position="41.666666666666664"  lang="en">VIDEO</a></li></ul>
     </div><div class="navigation-group">
-      <a href="./receiving/index.html"  lang="en">RECEIVING</a>
-      <ul><li><a href="./games/index.html"  lang="en">GAMES</a></li><li><a href="./books/index.html"  lang="en">BOOKS</a></li><li><a href="./music/index.html"  lang="en">MUSIC</a></li><li><a href="./film-tv/index.html"  lang="en">FILM &amp; TV</a></li><li><a href="./links/index.html"  lang="en">LINKS</a></li></ul>
+      <a href="./receiving/index.html" data-tuning-position="50"  lang="en">RECEIVING</a>
+      <ul><li><a href="./games/index.html" data-tuning-position="58.333333333333336"  lang="en">GAMES</a></li><li><a href="./books/index.html" data-tuning-position="66.66666666666667"  lang="en">BOOKS</a></li><li><a href="./music/index.html" data-tuning-position="75"  lang="en">MUSIC</a></li><li><a href="./film-tv/index.html" data-tuning-position="83.33333333333333"  lang="en">FILM &amp; TV</a></li><li><a href="./links/index.html" data-tuning-position="91.66666666666667"  lang="en">LINKS</a></li></ul>
     </div>
   </nav></div>
       <details class="mobile-navigation">
         <summary>栏目</summary>
         <nav class="navigation" aria-label="站点导航">
     <div class="navigation-group">
-      <a href="./transmit/index.html"  lang="en">TRANSMIT</a>
-      <ul><li><a href="./drawing/index.html"  lang="en">DRAWING</a></li><li><a href="./graphic-design/index.html"  lang="en">GRAPHIC DESIGN</a></li><li><a href="./photography/index.html"  lang="en">PHOTOGRAPHY</a></li><li><a href="./video/index.html"  lang="en">VIDEO</a></li></ul>
+      <a href="./transmit/index.html" data-tuning-position="8.333333333333334"  lang="en">TRANSMIT</a>
+      <ul><li><a href="./drawing/index.html" data-tuning-position="16.666666666666668"  lang="en">DRAWING</a></li><li><a href="./graphic-design/index.html" data-tuning-position="25"  lang="en">GRAPHIC DESIGN</a></li><li><a href="./photography/index.html" data-tuning-position="33.333333333333336"  lang="en">PHOTOGRAPHY</a></li><li><a href="./video/index.html" data-tuning-position="41.666666666666664"  lang="en">VIDEO</a></li></ul>
     </div><div class="navigation-group">
-      <a href="./receiving/index.html"  lang="en">RECEIVING</a>
-      <ul><li><a href="./games/index.html"  lang="en">GAMES</a></li><li><a href="./books/index.html"  lang="en">BOOKS</a></li><li><a href="./music/index.html"  lang="en">MUSIC</a></li><li><a href="./film-tv/index.html"  lang="en">FILM &amp; TV</a></li><li><a href="./links/index.html"  lang="en">LINKS</a></li></ul>
+      <a href="./receiving/index.html" data-tuning-position="50"  lang="en">RECEIVING</a>
+      <ul><li><a href="./games/index.html" data-tuning-position="58.333333333333336"  lang="en">GAMES</a></li><li><a href="./books/index.html" data-tuning-position="66.66666666666667"  lang="en">BOOKS</a></li><li><a href="./music/index.html" data-tuning-position="75"  lang="en">MUSIC</a></li><li><a href="./film-tv/index.html" data-tuning-position="83.33333333333333"  lang="en">FILM &amp; TV</a></li><li><a href="./links/index.html" data-tuning-position="91.66666666666667"  lang="en">LINKS</a></li></ul>
     </div>
   </nav>
       </details>
@@ -50,17 +53,27 @@
     <span class="tuner-band" lang="en">FM</span>
   </div>
   </header>
-  <script src="./assets/tuner.js"></script>
   <main class="home-main" id="main" tabindex="-1">
     <figure class="ridge-panorama">
       <img src="./assets/white-ridge-panorama.webp" width="1672" height="941" alt="低云下，白岭雪峰环绕着雾气浮动的针叶林。" fetchpriority="high">
     </figure>
+    <canvas class="ridge-fog" aria-hidden="true"></canvas>
     <div class="home-copy">
       <h1 class="home-headline" lang="en">IT IS IN OUR NATURE TO <a class="explore-link" href="./logbook/index.html">EXPLORE</a></h1>
       <section class="home-about" id="about" aria-label="关于白岭回归站">
-        <p>欢迎访问白岭回归站，这里接收来自万千世界的讯息，也向远方发出一束属于自己的信号。</p>
+        <p>欢迎访问白岭回归站，这里接收来自万千世界的讯息，也向远方发出一束属于<a class="about-me-link" href="./about-me/index.html" title="关于站长">自己</a>的信号。</p>
       </section>
     </div>
+    <div class="signal-loader" role="status" hidden>
+      <div class="signal-loader__display">
+        <p class="signal-loader__message">正在接收白岭信号</p>
+        <div class="signal-loader__dial" aria-hidden="true">
+          <span>AM</span><div class="signal-loader__track"></div><span>FM</span>
+        </div>
+      </div>
+    </div>
   </main>
+  <script src="./assets/tuner.js" defer></script>
+  <script src="./assets/home-effects.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,63 @@
+@font-face {
+  font-family: "WRRS Latin";
+  src: url("./fonts/latin-400.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "WRRS Latin";
+  src: url("./fonts/latin-500.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "WRRS Latin";
+  src: url("./fonts/latin-600.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600 650;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "WRRS Latin";
+  src: url("./fonts/latin-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "WRRS Latin";
+  src: url("./fonts/latin-800.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "WRRS Han";
+  src: url("./fonts/han-400.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "WRRS Han";
+  src: url("./fonts/han-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "WRRS Han";
+  src: url("./fonts/han-900.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}

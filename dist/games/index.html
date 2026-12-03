@@ -6,40 +6,43 @@
   <meta name="description" content="留给玩过的游戏和游玩感想的档案。">
   <meta name="theme-color" content="#ffffff">
   <title>游戏 · 白岭回归站</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;650;700;800&display=swap">
+  <link rel="icon" href="../assets/station-logo.png" type="image/png" sizes="96x96">
+  <link rel="stylesheet" href="../assets/fonts.css">
   <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
   <a href="#main" class="skip-link">跳到正文</a>
   <header class="site-header">
     <div class="station-bar">
-      <a href="../index.html" class="station" >
-        <span class="station-mark" aria-hidden="true"></span>
-        <span class="station-wordmark">
+      <div class="station">
+        <button type="button" class="station-knob" aria-label="调频旋钮" aria-describedby="tuning-help" title="拖动旋钮调频" disabled>
+          <img class="station-mark" src="../assets/station-logo.png" width="96" height="96" alt="" draggable="false">
+        </button>
+        <span id="tuning-help" class="visually-hidden">拖动旋转并松手换台，或用方向键选台后按回车进入。</span>
+        <span class="tuner-readout" role="status" hidden></span>
+        <a href="../index.html" class="station-wordmark" data-tuning-position="0" >
           <span class="station-name">白岭回归站</span>
           <span class="station-english" lang="en">White Ridge<br> Regression Station</span>
-        </span>
-      </a>
+        </a>
+      </div>
       <div class="desktop-navigation"><nav class="navigation" aria-label="站点导航">
     <div class="navigation-group">
-      <a href="../transmit/index.html"  lang="en">TRANSMIT</a>
-      <ul><li><a href="../drawing/index.html"  lang="en">DRAWING</a></li><li><a href="../graphic-design/index.html"  lang="en">GRAPHIC DESIGN</a></li><li><a href="../photography/index.html"  lang="en">PHOTOGRAPHY</a></li><li><a href="../video/index.html"  lang="en">VIDEO</a></li></ul>
+      <a href="../transmit/index.html" data-tuning-position="8.333333333333334"  lang="en">TRANSMIT</a>
+      <ul><li><a href="../drawing/index.html" data-tuning-position="16.666666666666668"  lang="en">DRAWING</a></li><li><a href="../graphic-design/index.html" data-tuning-position="25"  lang="en">GRAPHIC DESIGN</a></li><li><a href="../photography/index.html" data-tuning-position="33.333333333333336"  lang="en">PHOTOGRAPHY</a></li><li><a href="../video/index.html" data-tuning-position="41.666666666666664"  lang="en">VIDEO</a></li></ul>
     </div><div class="navigation-group">
-      <a href="../receiving/index.html"  lang="en">RECEIVING</a>
-      <ul><li><a href="../games/index.html" aria-current="page" lang="en">GAMES</a></li><li><a href="../books/index.html"  lang="en">BOOKS</a></li><li><a href="../music/index.html"  lang="en">MUSIC</a></li><li><a href="../film-tv/index.html"  lang="en">FILM &amp; TV</a></li><li><a href="../links/index.html"  lang="en">LINKS</a></li></ul>
+      <a href="../receiving/index.html" data-tuning-position="50"  lang="en">RECEIVING</a>
+      <ul><li><a href="../games/index.html" data-tuning-position="58.333333333333336" aria-current="page" lang="en">GAMES</a></li><li><a href="../books/index.html" data-tuning-position="66.66666666666667"  lang="en">BOOKS</a></li><li><a href="../music/index.html" data-tuning-position="75"  lang="en">MUSIC</a></li><li><a href="../film-tv/index.html" data-tuning-position="83.33333333333333"  lang="en">FILM &amp; TV</a></li><li><a href="../links/index.html" data-tuning-position="91.66666666666667"  lang="en">LINKS</a></li></ul>
     </div>
   </nav></div>
       <details class="mobile-navigation">
         <summary>栏目</summary>
         <nav class="navigation" aria-label="站点导航">
     <div class="navigation-group">
-      <a href="../transmit/index.html"  lang="en">TRANSMIT</a>
-      <ul><li><a href="../drawing/index.html"  lang="en">DRAWING</a></li><li><a href="../graphic-design/index.html"  lang="en">GRAPHIC DESIGN</a></li><li><a href="../photography/index.html"  lang="en">PHOTOGRAPHY</a></li><li><a href="../video/index.html"  lang="en">VIDEO</a></li></ul>
+      <a href="../transmit/index.html" data-tuning-position="8.333333333333334"  lang="en">TRANSMIT</a>
+      <ul><li><a href="../drawing/index.html" data-tuning-position="16.666666666666668"  lang="en">DRAWING</a></li><li><a href="../graphic-design/index.html" data-tuning-position="25"  lang="en">GRAPHIC DESIGN</a></li><li><a href="../photography/index.html" data-tuning-position="33.333333333333336"  lang="en">PHOTOGRAPHY</a></li><li><a href="../video/index.html" data-tuning-position="41.666666666666664"  lang="en">VIDEO</a></li></ul>
     </div><div class="navigation-group">
-      <a href="../receiving/index.html"  lang="en">RECEIVING</a>
-      <ul><li><a href="../games/index.html" aria-current="page" lang="en">GAMES</a></li><li><a href="../books/index.html"  lang="en">BOOKS</a></li><li><a href="../music/index.html"  lang="en">MUSIC</a></li><li><a href="../film-tv/index.html"  lang="en">FILM &amp; TV</a></li><li><a href="../links/index.html"  lang="en">LINKS</a></li></ul>
+      <a href="../receiving/index.html" data-tuning-position="50"  lang="en">RECEIVING</a>
+      <ul><li><a href="../games/index.html" data-tuning-position="58.333333333333336" aria-current="page" lang="en">GAMES</a></li><li><a href="../books/index.html" data-tuning-position="66.66666666666667"  lang="en">BOOKS</a></li><li><a href="../music/index.html" data-tuning-position="75"  lang="en">MUSIC</a></li><li><a href="../film-tv/index.html" data-tuning-position="83.33333333333333"  lang="en">FILM &amp; TV</a></li><li><a href="../links/index.html" data-tuning-position="91.66666666666667"  lang="en">LINKS</a></li></ul>
     </div>
   </nav>
       </details>
@@ -50,7 +53,6 @@
     <span class="tuner-band" lang="en">FM</span>
   </div>
   </header>
-  <script src="../assets/tuner.js"></script>
   <main class="main" id="main" tabindex="-1">
       <header class="section-header">
         <a href="../index.html" class="section-back">返回首页</a>
@@ -62,5 +64,6 @@
         <p class="empty-state">暂无记录。</p>
       </article>
     </main>
+  <script src="../assets/tuner.js" defer></script>
 </body>
 </html>
