@@ -107,7 +107,7 @@ function layout({ title, description, prefix, activeSlug, isHome = false, conten
       </div>
       <div class="desktop-navigation">${navigation(activeSlug, prefix)}</div>
       <details class="mobile-navigation">
-        <summary>栏目</summary>
+        <summary lang="en">COLUMN</summary>
         ${navigation(activeSlug, prefix)}
       </details>
     </div>
@@ -132,9 +132,13 @@ const home = layout({
     <canvas class="ridge-fog" aria-hidden="true"></canvas>
     <div class="home-copy">
       <section class="home-about" id="about" aria-label="关于白岭回归站">
-        <p>欢迎访问白岭回归站，这里接收来自万千世界的讯息，也向远方发出一束属于<a class="about-me-link" href="./${aboutMe.slug}/index.html">自己</a>的信号。</p>
+        <p>
+          <span>欢迎访问白岭回归站</span>
+          <span>这里接收来自万千世界的讯息</span>
+          <span>也向远方发出一束属于<a class="about-me-link" href="./${aboutMe.slug}/index.html">自己</a>的信号</span>
+        </p>
       </section>
-      <h1 class="home-headline" lang="en"><span>IT IS IN OUR NATURE</span> <span>TO <a class="explore-link" href="./${logbook.slug}/index.html">EXPLORE</a></span></h1>
+      <h1 class="home-headline" lang="en"><span>IT IS IN OUR</span> <span>NATURE TO <a class="explore-link" href="./${logbook.slug}/index.html">EXPLORE</a></span></h1>
     </div>
     <div class="signal-loader" role="status" hidden>
       <div class="signal-loader__display">

@@ -69,7 +69,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   display: grid;
   grid-template-columns: calc(100% * 180 / 1055) minmax(0, 1fr);
   align-items: center;
-  width: 258px;
+  width: 294px;
   max-width: 100%;
 }
 
@@ -321,6 +321,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   color: #edf3f1;
   text-wrap: pretty;
 }
+
+.home-about p > span { display: block; }
 
 .about-me-link { white-space: nowrap; }
 .about-me-link:focus-visible { outline-color: currentColor; }

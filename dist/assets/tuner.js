@@ -4,7 +4,7 @@
   const readout = document.querySelector('.tuner-readout');
   const stops = Array.from(document.querySelectorAll('.station-wordmark, .desktop-navigation [data-tuning-position]'), link => ({
     url: link.href,
-    label: link.classList.contains('station-wordmark') ? '首页' : link.textContent.trim(),
+    label: link.classList.contains('station-wordmark') ? 'HOME' : link.textContent.trim(),
     position: Number(link.dataset.tuningPosition),
   }));
   const storageKey = 'wrrs:tuner-position';
